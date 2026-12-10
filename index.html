@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>STREET RACING 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <a class="logo" href="#" onclick="showScreen('home')">
+        <span class="logo-icon">⚡</span>
+        STREET<span>RACING</span>
+      </a>
+      <div class="top-right">
+        <div class="money"><span>◆</span> <b id="money">1500</b></div>
+        <button class="icon-btn" id="soundBtn" title="Ovoz">🔊</button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <main id="homeScreen" class="screen active">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">THE CITY IS YOURS</div>
+          <h1>OWN THE<br><span>STREETS.</span></h1>
+          <p>Tezlikni his qil. Raqiblaringni ortda qoldir. Shahar qiroli bo‘l.</p>
+          <button class="primary-btn" id="playBtn">RACE NOW <span>➜</span></button>
+          <button class="secondary-btn" id="garageBtn">GARAGE</button>
+        </div>
+        <div class="hero-car">🏎️</div>
+        <div class="hero-bottom">
+          <span>2D ARCADE RACING</span>
+          <span>BUILT FOR SPEED</span>
+        </div>
+      </section>
+
+      <section class="home-stats">
+        <div class="stat-card"><span>ENG YAXSHI NATIJA</span><b id="bestHome">0 m</b></div>
+        <div class="stat-card"><span>G‘ALABALAR</span><b id="winsHome">0</b></div>
+        <div class="stat-card"><span>AVTOMOBILLAR</span><b id="carsHome">1 / 8</b></div>
+      </section>
+
+      <nav class="main-nav">
+        <button class="nav-card selected" data-screen="home"><span>⌂</span> BOSH SAHIFA</button>
+        <button class="nav-card" data-screen="garage"><span>🚘</span> GARAJ</button>
+        <button class="nav-card" data-screen="upgrades"><span>⚙</span> TUNING</button>
+        <button class="nav-card" data-screen="stats"><span>🏆</span> NATIJALAR</button>
+      </nav>
+    </main>
+
+    <!-- GARAGE -->
+    <section id="garageScreen" class="screen">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR COLLECTION</span><h2>MY GARAGE</h2></div>
+        <button class="back-btn" data-screen="home">← ORQAGA</button>
+      </div>
+      <div class="garage-showcase">
+        <div class="garage-car" id="garageCar">🏎️</div>
+        <div class="car-info">
+          <span class="eyebrow">TANLANGAN AVTOMOBIL</span>
+          <h2 id="carName">STREET GT</h2>
+          <p id="carDescription">Tezkor va chaqqon sport avtomobil.</p>
+          <div class="car-stats">
+            <div><span>TEZLIK</span><div class="meter"><i id="speedMeter"></i></div></div>
+            <div><span>BOSHQARUV</span><div class="meter"><i id="handlingMeter"></i></div></div>
+          </div>
+          <button class="primary-btn small" id="selectCarBtn">TANLASH</button>
+        </div>
+      </div>
+      <div class="section-subtitle">AVTOMOBILLAR</div>
+      <div class="car-grid" id="carGrid"></div>
+    </section>
+
+    <!-- UPGRADES -->
+    <section id="upgradesScreen" class="screen">
+      <div class="section-heading">
+        <div><span class="eyebrow">MAKE IT FASTER</span><h2>CAR TUNING</h2></div>
+        <button class="back-btn" data-screen="home">← ORQAGA</button>
+      </div>
+      <div class="upgrade-preview">
+        <div class="upgrade-car">🏎️</div>
+        <div><span class="eyebrow">YOUR MACHINE</span><h2 id="upgradeCarName">STREET GT</h2><p>Avtomobilingni kuchaytir va poygada ustunlikka ega bo‘l.</p></div>
+      </div>
+      <div class="upgrade-list">
+        <article class="upgrade-item">
+          <div class="upgrade-icon">⚡</div>
+          <div class="upgrade-info"><h3>Dvigatel</h3><p>Yuqori maksimal tezlik</p><span id="engineLevel">Daraja: 1 / 5</span></div>
+          <button class="buy-upgrade" data-upgrade="engine" id="engineBuy">500 ◆</button>
+        </article>
+        <article class="upgrade-item">
+          <div class="upgrade-icon">🏁</div>
+          <div class="upgrade-info"><h3>Boshqaruv</h3><p>Burilish va nazorat yaxshilanadi</p><span id="handlingLevel">Daraja: 1 / 5</span></div>
+          <button class="buy-upgrade" data-upgrade="handling" id="handlingBuy">400 ◆</button>
+        </article>
+        <article class="upgrade-item">
+          <div class="upgrade-icon">🚀</div>
+          <div class="upgrade-info"><h3>Nitro</h3><p>Nitro kuchi va davomiyligi oshadi</p><span id="nitroLevel">Daraja: 1 / 5</span></div>
+          <button class="buy-upgrade" data-upgrade="nitro" id="nitroBuy">600 ◆</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="statsScreen" class="screen">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR PERFORMANCE</span><h2>CAREER</h2></div>
+        <button class="back-btn" data-screen="home">← ORQAGA</button>
+      </div>
+      <div class="career-grid">
+        <div class="career-card"><span>🏆</span><small>G‘ALABALAR</small><b id="winsStat">0</b></div>
+        <div class="career-card"><span>📏</span><small>ENG UZOQ MASOFA</small><b id="bestStat">0 m</b></div>
+        <div class="career-card"><span>💰</span><small>JAMI TOPILGAN PUL</small><b id="earnedStat">0</b></div>
+        <div class="career-card"><span>🚘</span><small>AVTOMOBILLAR</small><b id="ownedStat">1 / 8</b></div>
+      </div>
+      <div class="tip-box"><b>🏁 HAYDOVCHI MASLAHATI</b><p>Raqiblarga urilmaslikka harakat qil. Nitrodan to‘g‘ri foydalan va imkon qadar uzoq masofani bosib o‘t!</p></div>
+    </section>
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen game-screen">
+      <div class="game-top">
+        <button class="game-pause" id="pauseBtn">Ⅱ</button>
+        <div class="race-info">
+          <div><small>MASOFA</small><b id="distance">0 m</b></div>
+          <div><small>TEZLIK</small><b id="speed">0 km/h</b></div>
+          <div><small>HISOB</small><b id="raceScore">0</b></div>
+        </div>
+        <div class="nitro-indicator"><span>NITRO</span><div><i id="nitroBar"></i></div></div>
+      </div>
+
+      <div class="game-world">
+        <canvas id="gameCanvas" width="900" height="1200"></canvas>
+        <div class="game-message" id="gameMessage">
+          <div class="message-card">
+            <span class="eyebrow" id="messageEyebrow">RACE PAUSED</span>
+            <h2 id="messageTitle">PAUSED</h2>
+            <p id="messageText">Poyga vaqtincha to‘xtatildi.</p>
+            <button class="primary-btn small" id="resumeBtn">DAVOM ETISH</button>
+            <button class="secondary-btn small" id="restartBtn">QAYTA BOSHLASH</button>
+            <button class="text-btn" id="exitBtn">MENYUGA QAYTISH</button>
+          </div>
+        </div>
+        <div class="countdown" id="countdown"></div>
+      </div>
+
+      <div class="game-controls">
+        <div class="steering">
+          <button class="control-btn" id="leftBtn">◀</button>
+          <button class="control-btn" id="rightBtn">▶</button>
+        </div>
+        <div class="drive-controls">
+          <button class="control-btn brake-btn" id="brakeBtn">BRAKE</button>
+          <button class="control-btn nitro-btn" id="nitroBtn">⚡ NITRO</button>
+          <button class="control-btn gas-btn" id="gasBtn">GAS ▲</button>
+        </div>
+      </div>
+      <p class="keyboard-hint">WASD / ← → boshqarish · SPACE nitro · ESC pauza</p>
+    </section>
+
+    <footer>STREET RACING 2D <span>•</span> RACE WITHOUT LIMITS</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
